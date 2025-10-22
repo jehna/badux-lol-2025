@@ -6,6 +6,7 @@ const photoUpload = document.getElementById("photoUpload");
 const contestDate = document.getElementById("contestDate");
 const statusMessage = document.getElementById("statusMessage");
 const submitButton = document.getElementById("submitButton");
+const photoPreview = document.getElementById("photoPreview");
 
 // Supported image MIME types
 const SUPPORTED_IMAGE_TYPES = [
@@ -176,6 +177,8 @@ async function processPhoto(file) {
     // Update the date input
     contestDate.value = formatDateForInput(photoDate);
 
+    photoPreview.classList.add("show");
+
     // Show the formatted date in the display section
     submitButton.disabled = false;
   } catch (error) {
@@ -196,8 +199,14 @@ photoUpload.addEventListener("change", (event) => {
   if (!file) {
     return;
   }
+  photoPreview.classList.remove("show");
 
-  // Display the file name
+  // Display the photo preview
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    photoPreview.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 
   // Reset previous status
   statusMessage.classList.remove("show");

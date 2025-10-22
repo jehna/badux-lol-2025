@@ -60,11 +60,11 @@
         input[type="text"] {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #888;
             border-radius: 10px;
             font-size: 16px;
             transition: all 0.3s ease;
-            background-color: #f8f9fa;
+            background-color: #FFF;
         }
 
         input[type="text"]:focus {
@@ -231,6 +231,24 @@
             pointer-events: none;
         }
 
+        #photoPreview {
+            display: none;
+            height: 2.5em;
+            width: auto;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            object-fit: contain;
+            position: absolute;
+            top: 50%;
+            right: 6px;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        #photoPreview.show {
+            display: block;
+        }
+
         button[type="submit"] {
             width: 100%;
             padding: 12px 16px;
@@ -256,10 +274,11 @@
             <div class="form-group">
                 <label for="contestDate">Selected date:</label>
                 <div id="inputs">
+                    <img id="photoPreview" alt="Photo preview">
                     <input type="text" id="contestDate" name="contestDate" placeholder="yyyy-mm-dd" readonly>
                     <input type="file" id="photoUpload" name="photo" accept="image/*">
                 </div>
-                <small>(To pick a date, upload a photo you've taken on that date)</small>
+                <small>(To pick a date, upload a photo you've taken on that date 📸)</small>
             </div>
 
             <div class="status-message" id="statusMessage"></div>
